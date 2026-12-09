@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>HĐ8 Bài 4 — Clip tình huống: Ca trực (Độc chất)</title>
+    <style>
+      :root {
+        --bg: #f3eef8;
+        --bg-soft: #ece3f4;
+        --surface: #fdfbff;
+        --surface-2: #f6f0fb;
+        --ink: #332540;
+        --ink-soft: #5d4c70;
+        --line: #d9cbe9;
+        --accent: #a8324a;
+        --accent-ink: #8c2740;
+        --accent-soft: #fbe9ee;
+        --plum: #6d4c8f;
+        --plum-soft: #ece4f7;
+        --ok: #22713f;
+        --ok-bg: #e2f3e6;
+        --bad: #b3261e;
+        --bad-bg: #fbe7e4;
+        --warn-bg: #fdf3e0;
+        --shadow: 0 10px 30px rgba(63, 38, 92, .10);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #1c1526;
+          --bg-soft: #241b33;
+          --surface: #2a2039;
+          --surface-2: #332747;
+          --ink: #f0e9f8;
+          --ink-soft: #c9bce0;
+          --line: #4a3a63;
+          --accent: #e58aa0;
+          --accent-ink: #f0a9bc;
+          --accent-soft: #40222e;
+          --plum: #c3a6e8;
+          --plum-soft: #372a4e;
+          --ok: #7fd79b;
+          --ok-bg: #1e3a28;
+          --bad: #ff9d94;
+          --bad-bg: #452220;
+          --warn-bg: #40351c;
+          --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+        line-height: 1.6;
+        font-size: 16px;
+      }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 0 16px 40px; }
+      .hero {
+        position: relative;
+        overflow: hidden;
+        margin: 0 -16px;
+        padding: 30px 20px 24px;
+        background: linear-gradient(160deg, var(--bg-soft), var(--bg) 78%);
+        border-bottom: 1px solid var(--line);
+      }
+      .hero .inner { position: relative; max-width: 880px; margin: 0 auto; }
+      .hero h1 {
+        margin: 0 0 6px;
+        font-size: clamp(1.45rem, 4.6vw, 2.1rem);
+        line-height: 1.25;
+        font-weight: 800;
+        letter-spacing: -.01em;
+      }
+      .hero .sub { margin: 0 0 12px; color: var(--ink-soft); font-size: 1.02rem; font-weight: 600; }
+      .hero .meta { display: flex; flex-wrap: wrap; gap: 8px; }
+      .hero .meta span {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 5px 12px;
+        font-size: .85rem;
+        color: var(--ink-soft);
+      }
+      section.act {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        padding: 22px 20px 24px;
+        margin-top: 22px;
+      }
+      section.act > h2 {
+        margin: 0 0 4px;
+        font-size: 1.28rem;
+        line-height: 1.35;
+        font-weight: 800;
+      }
+      .debai {
+        background: var(--plum-soft);
+        border-radius: 10px;
+        padding: 12px 14px;
+        margin: 10px 0 18px;
+        font-size: .97rem;
+      }
+      .debai strong { display: block; margin-bottom: 2px; color: var(--plum); font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; }
+      .debai p { margin: 0; }
+      video.clip {
+        display: block;
+        width: 100%;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        background: #000;
+      }
+      .clip-note { font-size: .9rem; color: var(--ink-soft); margin: 8px 0 0; }
+      .question-text {
+        background: var(--surface-2);
+        border-left: 4px solid var(--accent);
+        border-radius: 0 10px 10px 0;
+        padding: 12px 14px;
+        margin: 16px 0 0;
+        font-size: 1rem;
+      }
+      .question-text strong { color: var(--accent-ink); display: block; margin-bottom: 4px; }
+      .question-text p { margin: 0; }
+      textarea {
+        width: 100%;
+        font: inherit;
+        border: 1.5px solid var(--line);
+        border-radius: 10px;
+        padding: 10px 12px;
+        min-height: 140px;
+        resize: vertical;
+        background: var(--surface-2);
+        color: var(--ink);
+        margin-top: 16px;
+      }
+      textarea:focus { outline: 2px solid var(--plum); outline-offset: 1px; }
+      button {
+        font: inherit;
+        cursor: pointer;
+        border-radius: 10px;
+        border: 1px solid var(--accent);
+        background: var(--accent);
+        color: #fff;
+        padding: 10px 20px;
+        min-height: 44px;
+        font-weight: 700;
+      }
+      @media (prefers-color-scheme: dark) { button { color: #241019; } }
+      button.ghost { background: transparent; color: var(--accent-ink); }
+      button:active { transform: translateY(1px); }
+      button:disabled { opacity: .55; cursor: default; }
+      .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+      .score-line { margin-top: 14px; font-weight: 700; display: none; }
+      .score-line.show { display: block; }
+      .hint-box { display: none; background: var(--warn-bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-top: 12px; font-size: .95rem; }
+      .hint-box.show { display: block; }
+      .hint-box strong { color: var(--plum); display: block; margin-bottom: 4px; }
+      .hint-box ul { margin: 4px 0 0; padding-left: 20px; }
+      .retry-reminder { display: none; background: var(--bad-bg); border: 2px solid var(--bad); border-radius: 10px; padding: 12px 14px; margin-top: 12px; font-size: .95rem; font-weight: 700; }
+      .retry-reminder.show { display: block; }
+      .model { display: none; margin-top: 14px; }
+      .model.show { display: block; }
+      .model .model-text {
+        background: var(--surface-2);
+        border-left: 4px solid var(--plum);
+        border-radius: 0 10px 10px 0;
+        padding: 12px 14px;
+        font-size: .96rem;
+      }
+      .model .model-text strong { color: var(--plum); display: block; margin-bottom: 4px; }
+      .model .model-text p { margin: 0 0 8px; }
+      .model .model-text p:last-child { margin-bottom: 0; }
+      .rubric { margin-top: 12px; }
+      .rubric p.rubric-title { font-weight: 700; margin: 0 0 6px; font-size: .95rem; }
+      .rubric label {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        padding: 9px 10px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        margin-bottom: 8px;
+        cursor: pointer;
+        min-height: 44px;
+        font-size: .95rem;
+      }
+      .rubric input[type="checkbox"] { width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: var(--accent); }
+      .rubric .pts { margin-left: auto; font-weight: 800; color: var(--plum); white-space: nowrap; }
+      .case-score { font-weight: 700; margin-top: 6px; }
+      .done-box {
+        display: none;
+        background: var(--ok-bg);
+        border-radius: 10px;
+        padding: 12px 14px;
+        margin-top: 14px;
+        font-size: .97rem;
+      }
+      .done-box.show { display: block; }
+      .done-box strong { color: var(--ok); }
+      footer.src { margin-top: 26px; color: var(--ink-soft); font-size: .88rem; text-align: center; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="hero">
+        <div class="inner">
+          <h1>HĐ8 — Clip tình huống: Ca trực</h1>
+          <p class="sub">Bài 4 — Độc chất DK1033</p>
+          <div class="meta">
+            <span>Clip: 64 giây, không tiếng, có phụ đề</span>
+            <span>Thời lượng làm bài: khoảng 15 phút</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="act" id="hd8">
+        <h2>HĐ8 — Xem clip, kết luận chất độc từ phản ứng định tính</h2>
+        <div class="debai">
+          <strong>Đề bài</strong>
+          <p>Hãy xem hết clip dưới đây (clip không có tiếng, hãy đọc phụ đề), rồi viết câu trả lời vào ô bên dưới. Tình huống trong clip là giả định, không phải ca bệnh thật.</p>
+        </div>
+
+        <video class="clip" id="clipVideo" controls preload="metadata" playsinline src="clip.mp4">
+          Trình duyệt của bạn không phát được video. Hãy tải clip về rồi mở bằng trình phát video trên máy.
+        </video>
+        <p class="clip-note">Clip dài 64 giây, gồm 7 khung hình: thẻ tiêu đề, 5 khung hội thoại và thẻ câu hỏi cuối clip. Bạn có thể xem lại clip nhiều lần trước khi trả lời.</p>
+
+        <div class="question-text">
+          <strong>Câu hỏi trong clip</strong>
+          <p>Chất độc là gì và bằng chứng là gì? Giải thích hiện tượng quan sát được trong phản ứng định tính, đề xuất thuốc giải độc phù hợp và nêu bước tiếp theo để khẳng định.</p>
+        </div>
+
+        <textarea id="hd8-answer" aria-label="Bài viết của bạn" placeholder="Viết câu trả lời của bạn tại đây (4–6 câu): nêu tên chất độc, giải thích hiện tượng trong phản ứng định tính, đề xuất thuốc giải độc phù hợp và nêu bước tiếp theo…"></textarea>
+
+        <div class="btn-row">
+          <button type="button" id="hd8-grade">Kiểm tra</button>
+          <button type="button" id="hd8-reset" class="ghost">Làm lại</button>
+        </div>
+        <p class="score-line" id="hd8-score" role="status"></p>
+        <div class="hint-box" id="hd8HintBox" role="status"></div>
+        <div class="retry-reminder" id="hd8Reminder" role="status">Bạn chỉ còn 1 lần làm lại. Hãy đọc kỹ lý thuyết trước khi làm lần 2 — chỉ khi làm đúng bạn mới hoàn thành nhiệm vụ Post-test của mình, vì vậy hãy tập trung làm bài.</div>
+
+        <div class="model" id="hd8Model">
+          <div class="model-text">
+            <strong>Đáp án mẫu</strong>
+            <p>Chất độc là chì (Pb): phản ứng định tính với dithizon cho lớp dung môi màu đỏ tía, là phản ứng đặc hiệu với chì.</p>
+            <p>Dithizon tạo dithizonat chì, chiết bằng CCl<sub>4</sub> ở pH 7–10; nếu có chì, lớp dung môi có màu đỏ tía. Phản ứng có độ nhạy cao (0,05 µg Pb/ml) và đặc hiệu với chì — khác với phản ứng với dung dịch KI hay kalibicromat chỉ cho tủa vàng. Bệnh nhân làm việc lâu năm trong xưởng sơn, đau bụng từng cơn và thiếu máu cũng phù hợp với ngộ độc chì.</p>
+            <p>Thuốc giải độc phù hợp là DMSA (2,3-dimercapto succinic acid, SUCCIMER) — chất tạo phức chelat làm giảm nồng độ chì trong máu và tăng bài tiết chì ra nước tiểu; bài giảng dùng DMSA cho người có triệu chứng ngộ độc chì nhưng chưa tổn thương não. Bệnh nhân này có triệu chứng (đau bụng từng cơn, thiếu máu, mệt mỏi) nhưng không có dấu hiệu tổn thương não (không mê sảng, co giật hay hôn mê) nên DMSA là lựa chọn phù hợp. BAL (dimercaprol) và Calci EDTA chỉ dành cho người có tổn thương não hay chì máu rất cao (trên 100 µg/dL) nên không phải lựa chọn đầu tiên ở đây.</p>
+            <p>Bước tiếp theo: định lượng chì trong máu để khẳng định và đánh giá mức độ ngộ độc — định lượng chì trong máu là biện pháp hữu hiệu để kết luận ngộ độc chì (bình thường dưới 10 µg/dL); đồng thời ngừng tiếp xúc với nguồn chì.</p>
+          </div>
+          <div class="rubric">
+            <p class="rubric-title">Tự chấm theo 3 tiêu chí (tối đa 10 điểm):</p>
+            <label><input type="checkbox" data-pts="3"><span>Nhận diện đúng chất độc là chì (Pb).</span><span class="pts">3 điểm</span></label>
+            <label><input type="checkbox" data-pts="4"><span>Giải thích đúng hiện tượng dương tính: phản ứng với dithizon tạo dithizonat chì, chiết bằng CCl<sub>4</sub> ở pH 7–10, lớp dung môi màu đỏ tía; phản ứng đặc hiệu với chì, độ nhạy 0,05 µg Pb/ml.</span><span class="pts">4 điểm</span></label>
+            <label><input type="checkbox" data-pts="3"><span>Đề xuất đúng thuốc giải độc và bước tiếp theo: dùng DMSA (SUCCIMER) cho người có triệu chứng nhưng chưa tổn thương não (BAL và Calci EDTA chỉ dành cho tổn thương não hay chì máu rất cao); định lượng chì trong máu để khẳng định (bình thường dưới 10 µg/dL), ngừng tiếp xúc với nguồn chì.</span><span class="pts">3 điểm</span></label>
+          </div>
+          <p class="case-score">Điểm tự chấm HĐ8: <span class="cs-val">0</span>/10</p>
+        </div>
+
+        <div class="done-box" id="hd8Done">
+          <strong>Bạn đã hoàn thành HĐ8.</strong><br>
+          Mẹo học: phản ứng với dithizon cho lớp dung môi màu đỏ tía là phản ứng đặc hiệu với chì — khi thấy lớp dung môi đỏ tía, hãy nghĩ đến chì, định lượng chì trong máu để khẳng định và nhớ thuốc giải độc phù hợp là DMSA khi bệnh nhân có triệu chứng nhưng chưa tổn thương não (BAL và Calci EDTA chỉ dành cho tổn thương não hay chì máu rất cao).
+        </div>
+      </section>
+
+      <footer class="src">Tình huống trong clip là giả định, không dùng dữ liệu bệnh nhân thật.</footer>
+    </div>
+
+    <script>
+      (function () {
+        function fold(s) {
+          return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+            .replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
+        }
+        // "chì" alone is ambiguous after folding ("chỉ" -> "chi"), so the
+        // poison check requires Pb or a "chì" phrase, never bare "chi".
+        var POISON_RE = /\bpb\b|doc la chi|doc chi|ngo doc chi|muoi chi|kim loai chi|la chi\b|chi \(pb/;
+        var EVIDENCE = [
+          ["dithizon"],
+          ["do tia", "mau do tia"],
+          ["dac hieu"],
+          ["ccl4", "ph 7"],
+          ["0,05", "0.05"]
+        ];
+        var ANTIDOTE = ["dmsa", "succimer", "dimercapto"];
+        var FOLLOWUP = [
+          ["dinh luong"],
+          ["ngung tiep xuc", "ngung phoi nhiem"],
+          ["bao bac si"]
+        ];
+        function hasAny(t, list) {
+          return list.some(function (k) { return t.indexOf(k) !== -1; });
+        }
+        function evaluate(raw) {
+          var t = fold(raw);
+          var poison = POISON_RE.test(t);
+          var ev = 0;
+          EVIDENCE.forEach(function (g) { if (hasAny(t, g)) ev++; });
+          var antidote = hasAny(t, ANTIDOTE);
+          var fu = 0;
+          FOLLOWUP.forEach(function (g) { if (hasAny(t, g)) fu++; });
+          return { poison: poison, ev: ev, antidote: antidote, fu: fu,
+                   ok: poison && ev >= 2 && antidote && fu >= 1 };
+        }
+        var attempt = 1;
+        var redoUsed = false;
+        var done = false;
+        var ta = document.getElementById("hd8-answer");
+        var scoreEl = document.getElementById("hd8-score");
+        var hintBox = document.getElementById("hd8HintBox");
+        var reminder = document.getElementById("hd8Reminder");
+        var model = document.getElementById("hd8Model");
+        var doneBox = document.getElementById("hd8Done");
+        var gradeBtn = document.getElementById("hd8-grade");
+        var resetBtn = document.getElementById("hd8-reset");
+
+        gradeBtn.addEventListener("click", function () {
+          if (done) return;
+          var r = evaluate(ta.value);
+          if (r.ok) {
+            done = true;
+            scoreEl.textContent = "Kết quả HĐ8: bài viết của bạn đã đủ ý — đã nêu đúng chất độc, đủ bằng chứng, thuốc giải độc phù hợp và bước tiếp theo.";
+            scoreEl.classList.add("show");
+            hintBox.classList.remove("show");
+            reminder.classList.remove("show");
+            model.classList.add("show");
+            doneBox.classList.add("show");
+            gradeBtn.disabled = true;
+            resetBtn.disabled = true;
+            return;
+          }
+          if (attempt === 1) {
+            attempt = 2;
+            scoreEl.textContent = "Kết quả HĐ8: bài viết của bạn còn thiếu ý. Hãy đọc gợi ý ôn tập dưới đây rồi làm lại lần 2.";
+            scoreEl.classList.add("show");
+            hintBox.innerHTML = "<strong>Gợi ý ôn tập</strong><ul><li>Ôn lại phần phản ứng định tính trong bài giảng chương 4.</li><li>Ôn lại phần thuốc đặc trị và antidote trong bài giảng chương 4.</li><li>Ôn lại phần định lượng để khẳng định kết quả trong bài giảng chương 4.</li></ul>";
+            hintBox.classList.add("show");
+            reminder.classList.add("show");
+          } else {
+            done = true;
+            scoreEl.textContent = "Kết quả HĐ8: bài viết của bạn còn thiếu ý. Hãy đọc kỹ đáp án mẫu dưới đây và đối chiếu với bài viết của mình.";
+            scoreEl.classList.add("show");
+            hintBox.classList.remove("show");
+            reminder.classList.remove("show");
+            model.classList.add("show");
+            gradeBtn.disabled = true;
+            resetBtn.disabled = true;
+          }
+        });
+        resetBtn.addEventListener("click", function () {
+          if (redoUsed || done) return;
+          redoUsed = true;
+          ta.value = "";
+          scoreEl.classList.remove("show");
+          scoreEl.textContent = "";
+          hintBox.classList.remove("show");
+          hintBox.innerHTML = "";
+          reminder.classList.remove("show");
+          this.disabled = true;
+          this.textContent = "Đã dùng 1 lần làm lại";
+        });
+        function refreshScore() {
+          var s = 0;
+          document.querySelectorAll("#hd8Model input[type=checkbox]").forEach(function (cb) {
+            if (cb.checked) s += parseInt(cb.getAttribute("data-pts"), 10);
+          });
+          document.querySelector("#hd8Model .cs-val").textContent = s;
+        }
+        document.querySelectorAll("#hd8Model input[type=checkbox]").forEach(function (cb) {
+          cb.addEventListener("change", refreshScore);
+        });
+      })();
+    </script>
+  </body>
+</html>
